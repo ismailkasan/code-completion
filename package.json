@@ -1,0 +1,159 @@
+{
+  "name": "code-completion",
+  "displayName": "Code Completion",
+  "description": "Extension uses custom model ai api to make chat compilations and code generations.",
+  "version": "1.0.0",
+  "publisher": "ikasann-self",
+  "bugs": {
+    "url": "https://github.com/ismailkasan/code-completion/issues",
+    "email": "ismailkasan63@gmail.com"
+  },
+  "homepage": "https://github.com/ismailkasan/code-completion/main/README.md",
+  "repository": {
+    "url": "https://github.com/ismailkasan/code-completion",
+    "type": "git"
+  },
+  "keywords": [
+    "ai",
+    "code",
+    "code refactor",
+    "code completion",
+    "decumentation",
+    "summary",
+    "CSharp",
+    "TypeScript",
+    "Javascript"
+  ],
+  "icon": "out/assets/media/code-companion.png",
+  "galleryBanner": {
+    "color": "#0000FF",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.77.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "cc-view",
+          "title": "Code Completion",
+          "icon": "./out/assets/media/code-companion-logo.svg"
+        }
+      ]
+    },
+    "views": {
+      "cc-view": [
+        {
+          "type": "webview",
+          "id": "general-settings",
+          "name": "General Settings"
+        },
+        {
+          "type": "webview",
+          "id": "keyboard-shortcuts",
+          "name": "Keyboard Shortcuts"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "cc.openChat",
+        "title": "Chat"
+      },
+      {
+        "command": "cc.refactor",
+        "title": "CC Refactor"
+      },
+      {
+        "command": "cc.addDocumentation",
+        "title": "CC Add Documentaion"
+      },
+      {
+        "command": "cc.insertGuid",
+        "title": "CC Insert Guid"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "cc.addDocumentation",
+        "key": "ctrl+alt+d",
+        "mac": "shift+cmd+d"
+      },
+      {
+        "command": "cc.refactor",
+        "key": "ctrl+alt+r",
+        "mac": "shift+cmd+r"
+      },
+      {
+        "command": "cc.insertGuid",
+        "key": "ctrl+alt+g",
+        "mac": "shift+cmd+g"
+      },
+      {
+        "command": "cc.openChat",
+        "key": "ctrl+alt+s",
+        "mac": "shift+cmd+s"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "cc.openChat",
+          "when": "false"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "cc.refactor",
+          "group": "Code Completion",
+          "when": "editorLangId == typescript || editorLangId == javascript || editorLangId == csharp"
+        },
+        {
+          "command": "cc.addDocumentation",
+          "group": "Code Completion",
+          "when": "editorLangId == typescript || editorLangId == javascript || editorLangId == csharp"
+        },
+        {
+          "command": "cc.insertGuid",
+          "group": "Code Completion"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "node ./esbuild.js",
+    "package": "set NODE_ENV=production && node ./esbuild.js",
+    "watch": "node ./esbuild.js --watch",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/glob": "^8.1.0",
+    "@types/mocha": "^10.0.1",
+    "@types/node": "16.x",
+    "@types/vscode": "^1.77.0",
+    "@types/vscode-webview": "^1.57.1",
+    "@typescript-eslint/eslint-plugin": "^5.56.0",
+    "@typescript-eslint/parser": "^5.56.0",
+    "@vscode/test-electron": "^2.3.0",
+    "esbuild": "^0.16.17",
+    "esbuild-copy-static-files": "^0.1.0",
+    "eslint": "^8.36.0",
+    "glob": "^8.1.0",
+    "mocha": "^10.2.0",
+    "typescript": "^4.9.5"
+  },
+  "dependencies": {
+    "lowdb": "^5.1.0",
+    "marked": "^16.0.0",
+    "rxjs": "^7.8.0",
+    "undici": "^5.21.0"
+  }
+}
